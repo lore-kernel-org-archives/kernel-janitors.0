@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151248;
-	b=dc5/fP0FLT7czjTJguBtub/5MBGk/mWY+syC/gPek1wt9xgvv4Yer1GEX80Rx0/HdTY/
-	 n2e7ZWr8XzjfzxL0VEqhfDvTw90n+4WkYF9emrqqtn/ZF6u8L+5tOszjJCUQjZ5w7BE5R
-	 /kHBRSi7fs8gGpb2ONPgjffNDlmxfNyUEbRW3TsuylVwyv0hLYQdGzJDtrUre6s6nRaQn
-	 w/FkOcURd8vIMbPxaASVLj00+4lCG9tVywfoGgtiRA+D7C6C5Zvf40vSISK8zws14oXQb
-	 GnweKgJJBZ4bklZVflk51gFn0VHtPdnZQKpele23PLnT7B9ULRcFdWL1WLAXVvE5x7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151248;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EhK7ASQ+tYIuo5QD52XImOUJxDXEo3hsHYQ6jca4+Bc=;
-	b=zojJRiWgaWa7q6bM8uAMfMY8yJQKx9FSwX7Jy8Zgk2yN4rogbquxISDTdE29bQdyyN/j
-	 maSaEIa08tADSkVTFXM4joCjaG6cBkYdyAoID5NJNK8g19mglGWWoYgS9qSHlHG+aweyc
-	 Db1KnOaSAXIYC8D+txg0+bvArlUj2xshvCjmmVn81tP8tKzVco3rzMT7dUbUyEeLDgwy1
-	 vvptaFS2CsGb+O6Qk96Rp314GwrYGYLJknGyr6asBeawU8T0FtDqieYCmEu00sGXye6SK
-	 nCrI6HS8hB1c4WtTiZR/dXtDswsAHCWYkigfUWX8utfQAdg1BgmuL67/hJ6T6xHfj9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuMgTnTa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796254652;
+	b=N/6HCwGucerAm84VjeweavV9HAMkZIpzzuQ0hh/8ysTq5FmBFY6J2V1oao13TzkFLIcL
+	 /mQXQkRIZzHyfy6vs1QM9tjSTcI0JDKGXBp7c//vGLl2iA+dRL0svZnDbbqx0SyH7nuXK
+	 2SdrAVkeEsNi/akKccechI54rQEvpjoqL4Xvmu7y+R3ZFD8N7wi4lqCAf5w2XqY5p9gmt
+	 35air6rUUKQRyyOhR+RyW6lfDEJgjU2Qx4PdZDjsv/NP6wMFmccllPGGkbMjkRGFzwyjq
+	 AGtWXd2jFyu1SLREYuL6gQKk66027hepQRNIE2L1dR0VYGRkf4ZgK0g4zze3gEQxISA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254652;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0KZMZ9Bsw9qL46MezH/Y+EDltgb+G3pt3C+RsVEIr60=;
+	b=45P6zr+JMzY4NLN6LkoLCSIB5aFH+WZOS9cVP6IH5oMsFEgGT0sJ4iLZSQdWj11TUMgI
+	 c1Evx4b5+B6gNtQEVHdU1KQHcOiv1oAzzvpywHGvOnx/xlQFaXUYg/K9U+PDUZepxkGXr
+	 czJDHti2Iu87s0n3l6xMBHcemGkNP2Y6I+G2FhcUTZuuoSaCGFBfaXUDJOqejZPdLsh+n
+	 Lgh1KXzmO/7yPrsIJqCdBNw2ECb0e+icCY+RcJL3X5D+glZfCPSOs1wA90mlpTcbBLIfR
+	 kgr9ybC4J7tfpgAuzuc6Kp60vybT81wGmYl8FmuHADj34D/3I/lY5OeI9RaFpTctfmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1FiePUd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCB9606A322
-	for <kernel-janitors@vger.kernel.org>; Tue,  1 Dec 2026 18:54:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85254606A32D
+	for <kernel-janitors@vger.kernel.org>; Wed,  2 Dec 2026 23:37:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85254606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuMgTnTa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 160AF1F000C1
-	for <kernel-janitors@vger.kernel.org>; Tue,  1 Dec 2026 18:54:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151248;
-	bh=EhK7ASQ+tYIuo5QD52XImOUJxDXEo3hsHYQ6jca4+Bc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JuMgTnTagHY3V4g7PIlgiJxeWDlaroYJHwLMglZJSWBlJL8AWw3P8X51C8SWnYDlE
-	 plR5/DZpiFZS0dpiCxdZJK8qFPYton0miHSyt51cWnbZBjBj701r7hxT0kIMFKM6ao
-	 gZ6+lsipdQaAaBvhksvAoKgHhfBix/xfzV3iI2u87O8Vy8H+SdsVQZus5c8kAa4LOK
-	 3qe4qphhP1rzJt+zxyO+SwMgWnKs5L1lCUiApAAU8aYomL2eB9ish3YymA0NW48wnQ
-	 mDjt7KO2xKHRgNMxLKim68N6ka28jiNDw5dMvx5hT/bVLXERVPT1uEDYmMvcu7b8uO
-	 A1L4X/ooa/eAA==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae81ae52ffso94012981fa.2
-        for <kernel-janitors@vger.kernel.org>; Tue, 01 Dec 2026 10:54:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE4jbrEyAKdi+1FbBwXxKN/ZC4HOXaLw/4rBG7O89gpj267E4OnqKj8HVok8O74SPEKO5ld3VUV25CuCv+w1jo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UgfV2w1CZZwA/z9YIWbgPvVeMmcS96lBjh/fdDs6lR/L2/a5p
-	uXioioxcgbzRu7ndrviVHFaWGelhEM8nmiB+7SSgR+vNAwRlWdDkbi/84GB9NWYXaZpbre+6PGB
-	lUzoVOcGAPqgaqVZHJZp01Tu5pbyBD1g=
-X-Received: by 2002:a05:6512:1042:b0:5c1:4c4a:f026 with SMTP id
- 2adb3069b0e04-5c1bc6f633dmr11764395e87.4.1796151246812; Tue, 01 Dec 2026
- 10:54:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1FiePUd
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5235be7be9so224132366b.2
+        for <kernel-janitors@vger.kernel.org>; Wed, 02 Dec 2026 15:37:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796254651; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KHXnClpywsZpJfvb1UFaXC1a74AuqN3PVcIzUNF0elkFYg/ICuv3//MYiKt3TDd5rb
+         3AHchu8a/Ls5KaGpoOPfRGmyZowBdwTMmjAdl+OGaXOzTd+MPvFJRIl6PqApyjUQ1CZT
+         2ZQE1VHylCsMhrk15ogUclPl7MM7h66NzVzfEW+nEWwQmO15lcZOCrrzA7x9sHp5XZub
+         98rKBHp5Wum4Rhm563/fJORvvwc5ze16KXZuYBjQLBXA22RYe32625O7x2aUew61LpKk
+         +9pMbtGQAF0qf0x9arboeVATm/omrXh5h41Wns22uVekdP96v2mWN2kkVlTyldHKboGR
+         WDcA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0KZMZ9Bsw9qL46MezH/Y+EDltgb+G3pt3C+RsVEIr60=;
+        fh=jpVrpev2dHBVWZK+barpYYwxfTiIoCdGDQ3+GNdmEzA=;
+        b=XMWSj2dIHwIjEMtKdDR1GVqaSvPYc9ANxtTe0Hnla6blhaqp952VwWCuG+rDH8gLPs
+         1JMn5bpJUgNKwAtRBILI5tvARm9nH2icJe4jxXZc6KaxKgz9G3mQDG+J6ExvHdrOG9Q2
+         t0kEWmg4e81CfTWvE/BgY1uweDxi6L4QilosLEXDC1UFiv5aPv+3/2KfpQZ2IX/vTp/2
+         mlPCC4JSTwOVsvKHorxtNoJs+VfoxRRbJ4m1PXxRzv4wUdRGB491kSe79OCYP8UdREW2
+         iwZy//j7GZbPy5mOJvs6LQUeFxGEKF5HAps+U3XaReCXhaDF6qv5WPYFbPSv2Qm/3jqw
+         6Tug==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796254651; x=1796859451; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0KZMZ9Bsw9qL46MezH/Y+EDltgb+G3pt3C+RsVEIr60=;
+        b=E1FiePUd0LroahfRcmmBf27TyHXcXuqOVfzjHY8zjXoMcuFhdzx4ZU2ZFDAmotwD43
+         UpJPqe2daXuSVzXeUMR32XrYf8CrFXT52V/aebmf46MYZC09SQtBYvsw7YzFb5F9RnFS
+         yXaYc//JivjZYMCDp2/mKaeLRuDFLUmAY9cOmTZVhbTCxSGfNxLkLGfrmU5KDaavKQJk
+         5bNmyZkdm1u1ZnqqjgXOxjnbn9uxgj+9uSMLJRRUdeGNty6B5U5zmKOINUuVcguRXqb6
+         YqKofATrqrGB5MibVnUtac+ThKPZP5v6Vss9XA6RlKQQbC/EWG/kB6p3anN/wQ5rJMp2
+         7dmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796254651; x=1796859451;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0KZMZ9Bsw9qL46MezH/Y+EDltgb+G3pt3C+RsVEIr60=;
+        b=a6QK2Ulz37mlv/g2HlnfpcFac1SD8yimolEcQ+pgQzIQe4rpc69wr3sFd4lmIn8MuR
+         lJ5UViCZVGlHVvsbE8ZWqyroGkmGxaf4Y8sIZ/H9frrFnzXasRpZBZLisSwRlZ4cjqqu
+         1hNMIPwtPeVEn4pdBW15/kmFN8fAepWXwS3LyUAVLQmrpjQdAwKOU9+iupYP51IjNX2E
+         4EMjOVXfmuSSn2wzlCOA1jKhIRX8S0hSybZBH12uwgbZ8H5x+69M05CeS0VnoQWriyWm
+         7Dd7bGhoAmtp3aXHztDwULKhR4/3gbqr5561pztzmvPTBcNYTEfTRcq5nipFnZO4yzjL
+         rXuw==
+X-Forwarded-Encrypted: i=1; AL+hErF/n/Z2nJQm9Qja9LBp1qFndjAYwd3Ao4oMWkJtyItQ9YtabNL3pUNaRlYpHiQw/6zwRz3DeRDpj4IsSJrfwGY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8KK3wg2TjCDu26oxsnyfErJuV1IxQ29iqMDDipj4rBH3BEt3nv
+	U2fbZeARLPaqHxIaAZF4nvqdGiqUyUck+QMQHXFBkC4gRvMgQx0niFiujOMFTHEtVhS/j07kMEs
+	DKlQRioxjMcx/NwMn6MxUvISu4eFmI8Q=
+X-Gm-Gg: AZFdTZdvD0T9vau3Ao7PAXLmYS+viMzCCEHpJ++dSjFfQ0Q9eP+cMwhwDEw7wDqaZKj
+	TBuUIJEJTz07/O9qgBVmQb42gtUiYiOFAn8+Vi3w0n7hOJ1C2H/3OT5HEEGjlQqIxBHuxm++dos
+	ow8cxchOv2xHp5B/hGdkThgprGqcHKq9rk+SYv47rwgjQPO4dynw44i5xv/BerWelwsyUgCh6JP
+	W1zoSKV+wesJQS7lonn82pmlWqnpptmn5eqKTWd4mPxW6aXTYT2XjmfiSilNp8jVJqEJ1VLfOqT
+	2JCmcZaUHALu3V5JhM+d7C0XrQR2Kht5xETH+dXre+eHDS5Sq6v9Mk0T7/8PkTUP2e5lpOzLMYQ
+	SZhXFKayqv33ARFels/ERBDb4ZoypjFnpjIoNWRoqyb73sNXbGaaW/rYYLr1wmHinnAlS1Ryrwa
+	yp4cJiCkKzHoF4drCzPRUz8A==
+X-Received: by 2002:a17:906:1c08:b0:c50:95bd:e491 with SMTP id
+ a640c23a62f3a-c513a84b2cfmr2616223866b.28.1796254650917; Wed, 02 Dec 2026
+ 15:37:30 -0800 (PST)
 X-Mailing-List: kernel-janitors@vger.kernel.org
 List-Id: <kernel-janitors.vger.kernel.org>
 List-Post: <mailto:kernel-janitors@vger.kernel.org>
@@ -59,53 +105,59 @@ List-Unsubscribe: <mailto:kernel-janitors+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kernel-janitors+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
-In-Reply-To: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 19:53:53 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnmg2bTG9hYbNmJwfJA9VZo_4EbAgAO1ZwRqyF-NGGiHA@mail.gmail.com>
-X-Gm-Features: Aa3M54pV1IkYxtctTNZTdHi6lnMY3y-vV4bJAiAjEbEdWydPKSMO1mh99EV35EI
-Message-ID: <CAD++jLnmg2bTG9hYbNmJwfJA9VZo_4EbAgAO1ZwRqyF-NGGiHA@mail.gmail.com>
-Subject: Re: [PATCH net-next v2] net: ethernet: cortina: Use
- devm_clk_get_enabled() in gemini_ethernet_port_probe()
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Christophe Jaillet <christophe.jaillet@wanadoo.fr>, 
-	Dan Carpenter <error27@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Julia Lawall <julia.lawall@inria.fr>, 
-	=?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, 
-	Paolo Abeni <pabeni@redhat.com>, LKML <linux-kernel@vger.kernel.org>, 
-	kernel-janitors@vger.kernel.org, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Fabio Estevam <festevam@gmail.com>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
-	Tobias Waldvogel <tobias.waldvogel@gmail.com>
+References: <20260816143835.1068971-1-julianbraha@gmail.com> <20260816174129.GU2636677@ZenIV>
+In-Reply-To: <20260816174129.GU2636677@ZenIV>
+From: Magnus Lindholm <linmag7@gmail.com>
+Date: Thu, 3 Dec 2026 00:37:19 +0100
+X-Gm-Features: Aa3M54rx2hckz2MhNjDbIbtwPNCSJDFqfG28r29H2jdQ2LGS99vxCPZo4oSZuLo
+Message-ID: <CA+=Fv5ROLcA2_LDsV9xBJFOr2GcotTAPQ_pgFBZxKzWzGa=C6g@mail.gmail.com>
+Subject: Re: [PATCH] alpha: cleanup dead ALPHA_LARGE_VMALLOC
+To: Al Viro <viro@zeniv.linux.org.uk>, Julian Braha <julianbraha@gmail.com>
+Cc: richard.henderson@linaro.org, qi.zheng@linux.dev, 
+	akpm@linux-foundation.org, geert@linux-m68k.org, catalin.marinas@arm.com, 
+	rppt@kernel.org, joao@joaoff.com, linux-alpha@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kernel-janitors@vger.kernel.org, 
+	david laight <david.laight@runbox.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Markus,
+Hi Julian, Al,
 
-whoa! Your patches are improving and much more
-interesting!
-
-On Sun, Nov 29, 2026 at 10:34=E2=80=AFAM Markus Elfring <Markus.Elfring@web=
-.de> wrote:
-
-> From: Markus Elfring <elfring@users.sourceforge.net>
-> Date: Sun, 29 Nov 2026 09:42:18 +0100
+On Sun, Aug 16, 2026 at 7:41=E2=80=AFPM Al Viro <viro@zeniv.linux.org.uk> w=
+rote:
 >
-> Replace the combination of devm_clk_get() and clk_prepare_enable()
-> by a devm_clk_get_enabled() call.
-> Delete a clk_disable_unprepare() call on an error handling path
-> and in the implementation of the function =E2=80=9Cgemini_port_remove=E2=
-=80=9D.
-> Drop the label =E2=80=9Cunprepare=E2=80=9D.
+> On Sun, Aug 16, 2026 at 03:38:35PM +0100, Julian Braha wrote:
+> > Currently, the ALPHA_LARGE_VMALLOC config option can never be enabled,
 >
-> This issue was detected by using the Coccinelle software.
+> > meaning that all references to it are dead code.
+> >
+> > Let's remove this dead option and its associated code.
+> >
+> > This dead code was found by kconfirm, a static analysis tool for Kconfi=
+g.
 >
-> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
+> See https://lore.kernel.org/all/20251130030146.GN3538@ZenIV/
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+This patch and Al's earlier RFC have been sitting there for a while.
+Looking back at Al's RFC and the follow-up comments, David suggested
+dropping ALPHA_LARGE_VMALLOC, and Linus questioned whether Alpha needed a
+configurable size. Julian's patch is in line with those comments, it keeps
+the existing 8 GiB vmalloc area in a single PGD slot, so there are no extra
+slots to preallocate page tables for.
 
-Yours,
-Linus Walleij
+Julian, could you include Al's rationale and the link below in the commit
+message? The old code relied on the fault handler to propagate new
+PGD entries, which was racy. With a single slot, later vmalloc
+updates go into page tables shared by all address spaces.
+
+Could you also clarify the comment in callback_init()? With or without
+SRM, the vmalloc PGD entry must be set up early so pgd_alloc() can
+copy it into each new address space.
+
+Link: https://lore.kernel.org/all/20251130030146.GN3538@ZenIV/
+
+I build-tested Julian's patch on Alpha for-next with defconfig. The
+kernel image and modules built successfully.
+
+Regards,
+Magnus
