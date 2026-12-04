@@ -1,101 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.2
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796399061;
-	b=1fzqkjaM99WInO463B83iv5TuKP2NckFiAlzq25JcXLd29YNdT0PD0DUECKln3HOtvRp
-	 zgq9koldH7Sf/S2Lhmw84D5zDnr9SulYuTcbMYqiDVY0rhExMjC58n2NFcuqGrY88Orjo
-	 jn8EBwbqMai0HWxAXd0jUkY0IxKyven8emycty5Y+OIcf+1Je3l1IqRplqdf/yN2JOXck
-	 EYWNSD/321Za0Yb7AyTXhY43ejFo2sryChf8tjiyZl3nkiJl0YXHS+RZHsWOkQeVwnpOJ
-	 Ib/YavAKHurqVaIrKiSgE3d3S63svBKCa3iVetiYqhAP0ylGpbhbC7dbnLZn3F8/uhA==
+	t=1796405242;
+	b=LM2jlRes4FD6ogLgU79S1cJOxLAiuaCVORVjigqVc20RrS/5O0RHgzCPm4GSscMNMb0l
+	 6SWpr5qgQf56PQ8abC7yyl3o9hbS77WO4EtSQ4g6YDcK74ehR8/bAqcFycJy5c2nxGFi6
+	 2WgyKkFaM2eOm3GzuHx7NUPhahv+yD9vQAAml5aWaDd4VJ7tUBDa7OHiamgauGuTGHVZR
+	 SwvWs/Gia6qAoaLQx6olkS+/RW+QbYk9AURFL/CwAUKxEme9+z8rQRQibbGKUGJptWko5
+	 P82j9d6bfXEFB5p0qE/e+rOGE/JngCQajFZiszIi0P+ldAHVYddMLycuUipvGO8tF/A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zuv0Q0lUOi58380B2c8QHHiHY5bNWSxlK6UQz9cd+YI=;
-	b=nI42SJebicSDunGpOqeYx3U60gbIX+naz7PJDHDlSKh6NUTU6ucCCSxjhJIMN4dGQxJA
-	 UdsQvpHi9Qja+usnX59AzYsqJY6bBfRCR+e8AzwXybrylXG4ZQ/QPd51HL/yEyBXG/02n
-	 5qPmzb4pPCVwkTodF1WOlYEywi6p0hl37sqG2gY6Lw6VgXu7q70ginh9DrsCtcAwORpa8
-	 6WuuAGejqn8+GcO6ob3aEMkZGE9WHAY3S53M5yR3pJNG6ckw8Z+o6v13j98sfBs7hSYJX
-	 Diqu4Eaj8voxCyw1NipU+K3+tu3sHzfcixo84J/8CHV5PW6Sodk6MDTIdDF8UeK4lVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405242;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
+	b=JykXp21Lbav9BxtcNp1eV2DgkRJ3nK2sdgxlAHpm98ss6IllxchNI1VpaFXiA2KYaRUW
+	 egddXzBqRCl7ksOhOf1t33AMsUBKwW34BmeFCxDyww1fRNSQQCwe5a8hRklF06aZV/J5o
+	 B6jZ5mwIerWgYRHz1imLgBHgaL99B3pcv08hOOgCS3wAOPo2Xq/VZoZEVZ+10Ki+uk/vr
+	 Eushif6qf3WIJYUhh/3iO+0pnpd4n9X+234f1SbNOPxhcXPpI5m6+nwhtQcBieC0PTWPt
+	 pKRl0fQnEIeYbHc+AMqDipuu9lsLCZgg7D60JCjdQ+39wOeTFbx5HZkcWAIgU9g1AsQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=woHmWsaZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qxurMEwx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.2
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011002.outbound.protection.outlook.com [40.107.130.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513E6606A32D
-	for <kernel-janitors@vger.kernel.org>; Fri,  4 Dec 2026 15:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 513E6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5F1606A322;
+	Fri,  4 Dec 2026 17:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E5F1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=woHmWsaZ
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c51d158acc6so226685866b.0
-        for <kernel-janitors@vger.kernel.org>; Fri, 04 Dec 2026 07:44:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796399060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YV4n4hqThl3hXOZiW2x2rW5/XkIBGnGDU79WtQcH2uzmNxiCbmqSBAAEee8TDsCi2Z
-         uWFXXUPDgFfSgh2ZejDAL5rUuI8iA397hwTppzgcpw6PvzFW81IbnV/evIAGtnIlkPN6
-         IWB43Kuo2D3XmSmLCPjpggcqzXx1GQ53C8IYfAA1zPivE0smQmSGcy4tiDDRftBaOlOM
-         IcxATbx/HI2YrNyjYgfMw1rxHv3oehbruzTkxdywLGqyRNkWw8f+7JsOkdk2XoNLyYmL
-         hopy6NcEHif7Z+WOlnaSyYQX0tXkN+ehT+qKCuVirvf+yJzJlnKjVVuvU6+1c0yXBSWQ
-         4h1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zuv0Q0lUOi58380B2c8QHHiHY5bNWSxlK6UQz9cd+YI=;
-        fh=8URjoXExc77gFTpMGl16Ej+oC+Y2vyV117JEp2j841s=;
-        b=i909BmZrrx69CS9gA4IAMFK270HhK3T7VVwCQmTmxL2WOGAM6HMytcio6bKzoNN7dV
-         BIXcJSLe26arZSneZxf4CLTXKjOiTXuIbkORdxjSntw3lXv2DEcA+hPq7jFToOoETxGN
-         3jxX6qtNyRhiLnuUKs54/AdYJgsCYVT8Z/1XW8dNlG8ftBY5itK26+mFxGTEo8YkvfGo
-         OjA1HHnh98MKMUwNDNFRjHiXPr+ZAR+v44iOl64umoWdeB759UNO6Qpiksg1+baQILA5
-         bXp5ore+KKsfDJOJ+G/JgquUdSh09xFks9U2Dd6F0uFGZBGfWnMS2vGy5kO05OYMOzEs
-         orsw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796399060; x=1797003860; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zuv0Q0lUOi58380B2c8QHHiHY5bNWSxlK6UQz9cd+YI=;
-        b=woHmWsaZhgu96OZdkiDoxTVaSGGXUMXDxWoBnOSjWZ4qMuQh4BQ6l6Bg3awZq9vRxk
-         7b98VO3R/34UT125e9gQnc7N0MPCSHFNasZTbjy++AoxFMuY5o2EVa8OI7wkdbavE53T
-         TJJr/1cNsLbNZRpraztaVdyN5CdaT89B9n3htkB3/WqoUP6m8DBvoPvY9GvnY10mn0ol
-         w66OrsouotnHPrPE3kL5EVos8D8IBnVHcw8fQI6vDp+nnUIO3LnRwsRUl8a0FmA4TGZg
-         trY0THC5EA+XEBmse4tiKOQYfyMEHNEQgsYWsWTNFEk4Oc9DfA8UxbzT0rYk90Dx1R7c
-         ZaJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399060; x=1797003860;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zuv0Q0lUOi58380B2c8QHHiHY5bNWSxlK6UQz9cd+YI=;
-        b=LP9AxnzxyA/0/5kgki2gEkbpujKEZmbNBtXUndq/ZUmrt63BPSKPyCgBL9wWB/j5zp
-         lkJ1hRSXZYtROl+duWj3yzuaEHNgRM4kxrchXPc11989MP5mpWcahEKNHK/fK1JAvr8I
-         X+B5DPcutCEZe6xPKFi6TXKPhkIWbGXGzuIK8UDxaXrfeIoI7LnVGw9M5Jqp/IECogvU
-         wXttWKLekmuXd9vIM/6QbqxSiSQyUdQabg2yKvVc4wuqq5UJUGyA2QujAvDAdtGYIkIl
-         Pjmyd3nJPrWBQRSPWkwVPIn1CPOV8E4oxDOVlrEwEohJgxILcpFA8tYFz4DAmuG9ttnV
-         W1AQ==
-X-Forwarded-Encrypted: i=1; AL+hErGU4yv/654HifwjJUCZgXuk2o7qr7+8dDFB1/PZ0yNQjpupY3lOCU/XUYZY7lB4FVx+uuq38ZfT58eg2HUbJL8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Iopvh40r4C7S6/UU8chc51J0pMMaNxYJLI+9u3h7JR3fnyGke
-	KnOSf9FVi45L5tDzc+T/VI0aZ405C4TOWdHut/YtK9L7Mu30vNq7XrpmJVPlmsoXq3yx9fIbCM8
-	n8lYWcmAkNicJ0oOhKC5J7SNBDCoiJ+s=
-X-Gm-Gg: AZFdTZdteCRkeM6YRhNRSTbJD+TXm2u7VNypEyF23d3vZ++EekJKe/ZNZQjKaeas1ec
-	7xVCH5xx5AQhdfhDzah7LBeWZA64aHoDDrcB2oHMtPDA4AnnB5sMQv22kTE/SND6Y4Y3a0w+IEd
-	bj8cPdwdZN2dlO2pqeJh2SF6wceDgjcIvj9ok2eEV8xAtIth5JO1RcTRWIxIPYQE70TUT8s8l0E
-	STyHl6z1pXlkiFB+uGjtOAzoNzm/eFk/GQqsqRnY3LwOt/2WzCq0JPvEc6dzJ3dcsF2BiKVrlyo
-	5nLqAEfEQtF3TApI+XSRbZJb9oAXToDRyCtbAjujdqYCsNNhrNJlCNpur640KUiuR8gKlLrnSIb
-	yeSb0tiyf5oH22x/FnPPzIU6yIhB8O5M9QlU32Ei2EOW6CLEad6E/zoUO4nb9tLq76kJSOrf9bp
-	4fNOKlEAO0gYBGAYWqCPCdYaI=
-X-Received: by 2002:a17:906:c3a4:b0:c52:6623:b572 with SMTP id
- a640c23a62f3a-c526624004emr111548266b.36.1796399059448; Fri, 04 Dec 2026
- 07:44:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qxurMEwx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hrB8BWvWWbXUiWKXwBJQXCLxOXzmqsu9DT9gLL4cHqRX/3Am6tCvgUyyBZyTF+vGyjkVv1ITWI4kgiBUct5yU5vd5nWfJ/cr74ZQu9eHhw+wFPg5ubhXzm+2JxycWYepuRS9dwXEO5sI7garz2NXzlIy8XUNfk7xlm8DBUaWLxeqiA4MEOTpLwaxp3QfuYJ2Kdrhyyxnr+RZenSh9yOdijsrX1rxwyidC7e81l4oiCxJ1UZsnby1VY1LWDnEqRM7H0l0cop/QYdLh73e07SlZrm4cZt6VhWYLVTclMmDLifcjjNBM+XESE+ZHwFe+doDUIiNvLWU5mEmefmV7SM4uw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
+ b=n5ZTwUQSPKP/yHmKSydlctNVnfGBriQIvohljEtCZlRMisv+FG/wxbiiUPPKn18QxrdTmmoI4AEmGh/dctK5aDClN453t75HUmn3HIOM/Qvx7PSD5NeBN9vaDpNB3Pe7c0w7wejYkN+kGiNDvlfOhA1xeFpzeaL7vWIOeIXztDAjiTIV1JfZuCpV2XhsCz/JCkHr6vZaMJTcUKb1ddzqFno2V+V1htlH5BkjnWY+oshCwYnzgLN8/Erl1qW/9uCPl+U7xa39/iHBL4WP30OCgj/c3K2sZFb/usz0wW5dsAR3Mo+iZZtdQ4dZZi+WguCLEh0vnQ2nS0czS+hbsRUHOQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
+ b=qxurMEwxJBIrR0CxjrR7syBLmTTmfcLS4vNa5O2TEamLiSTi7kFk4nR4a1T0RBOOKWCZe1SeX3mm8wUgUEV6yEaE6s+3WmkEknYFYlNOZ7kAd45uHXp6u3tt5JVKU/lSAPP9jojdO5O3p2JcMqJYZoZehkjnqmu99atRZzJOIiyc+y8tspkqIjmsWYspPMx+W+cyH/DLThEASfZIwJNuiO/WIR8rcab5DGT4VhlnBLo3ZVO/Jswskt4HdudwtHQvW5LGpZcqm1kuRh6kkQo4DivF9UaD7I32EkoUQwjHGTtnInpXIxKfVVOgLEu+EzOd1Uf7QDAVnLECAn7JotZmBw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI0PR04MB12210.eurprd04.prod.outlook.com (2603:10a6:800:335::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 17:27:15 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 17:27:15 +0000
+Date: Fri, 4 Dec 2026 11:27:02 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Markus Elfring <Markus.Elfring@web.de>
+Cc: linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Bharat Kumar Gogada <bharat.kumar.gogada@xilinx.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@kernel.org>,
+	Hyun Kwon <hyun.kwon@xilinx.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Michal Simek <michal.simek@amd.com>, Rob Herring <robh@kernel.org>,
+	Sean Anderson <sean.anderson@linux.dev>,
+	LKML <linux-kernel@vger.kernel.org>,
+	kernel-janitors@vger.kernel.org,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Subject: Re: [PATCH v2] PCI: xilinx-nwl: Use devm_clk_get_enabled() in
+ nwl_pcie_probe()
+Message-ID: <axL35g4qQ5fUxGeO@SMW015318>
+References: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+X-ClientProxiedBy: PH8P221CA0060.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:349::9) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: kernel-janitors@vger.kernel.org
 List-Id: <kernel-janitors.vger.kernel.org>
 List-Post: <mailto:kernel-janitors@vger.kernel.org>
@@ -105,197 +109,143 @@ List-Unsubscribe: <mailto:kernel-janitors+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kernel-janitors+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203165851.2505535-1-julianbraha@gmail.com>
-In-Reply-To: <20261203165851.2505535-1-julianbraha@gmail.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Fri, 4 Dec 2026 16:44:08 +0100
-X-Gm-Features: Aa3M54otSngAfk1VFFv3ASSSPBNgVgNonikWZPg8aOkos_qEQGg2oK7kKZWwZ8U
-Message-ID: <CA+=Fv5SxmxO-ymETUPU6__HX5GZ=YomV-U5Z3yahpvgs8BgYnQ@mail.gmail.com>
-Subject: Re: [PATCH v2] alpha: cleanup dead ALPHA_LARGE_VMALLOC
-To: Julian Braha <julianbraha@gmail.com>
-Cc: richard.henderson@linaro.org, qi.zheng@linux.dev, 
-	akpm@linux-foundation.org, viro@zeniv.linux.org.uk, geert@linux-m68k.org, 
-	catalin.marinas@arm.com, rppt@kernel.org, joao@joaoff.com, 
-	linux-alpha@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kernel-janitors@vger.kernel.org, Matt Turner <mattst88@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB12210:EE_
+X-MS-Office365-Filtering-Correlation-Id: a304176d-7efa-44c0-2fb5-08df522bd731
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|1800799024|366016|376014|7416014|261102123227099003|261021121427099003|261021123027099003|11063799006|56012099006|10067099003|22082099003|18002099003|261009223027099003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	YDjD6wbux8s9Gna/YfvdQlW8I1bfirCTfIba7SvvTPWBrfPICKkZYgsWAskeZ4Ecl+/UF1RrDqxVkZgAIIaNncj0JJ8XOL2Cd7Lwch/WHWPs/qvpRtCKD7YJeo4UGFfd4oczWaHcKvNQseEEoaOUcidGd7xQn0eAhHWNgVv7m2BUch/iQCZf9O5NVKCWFjbbB+ISvIfZt0JuZogq+59Cqe9cLjeWsrwj5beENvFBVi5XxI49Wxh/rhNTi886FEl1+2zztdpNJXbmDBjOH/yL4gYAAWkGT0C2NQAA6Agaa189gI7RE2ZAcywJOXbtFWLUyCaiNvQdPsPywZzWcA98nnNe3y5oiQ9CQ5RL20xMLsf/Wxjj/iAMeydiTBCz2wm8QwAynG1GTwR33scq89Z5r5lOX4wuqnU+5CTShdSLr6xI7gos7KO8Clm63AEorHYQzLJ+hXlhVudeGuHDPtkeUkLDCwpBcspoq0drlXw+VJ305dCq/KAV/Hmke+aj+/rB+xxlzM1byuBFs3EnrxGkybeR2NkEQdgqh39fJY32oeViM0FWmkmqc3Fg7iz4GHIKTtLe7dGK5S8XR4dGVk236szuw9TsX6LBGoGCmtQPr2Bqz8n0+r7h9klEFZeG9lpIR2OQHjUWz0KFLZZzhfZiCuVWSKpvCQG4YYrhx3N7kJc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(366016)(376014)(7416014)(261102123227099003)(261021121427099003)(261021123027099003)(11063799006)(56012099006)(10067099003)(22082099003)(18002099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TXUwVWV2bG5tdDNsdWNsZzBxSC8zK3YvdEJPR2gzaWgvM09tZWZ6UHhYd0Mr?=
+ =?utf-8?B?cm0yRnVYYUx1VHZERGEwQjROZ2ZDcXhhUDlFSUlKZGtGVWg4ZDB3NmJXUnpa?=
+ =?utf-8?B?eTV2RmVadjg1OXRHNFAwT1dGOUg2YWJkZVJsY2xCM2NzTWtMOVJqc2p1VldS?=
+ =?utf-8?B?Ukx3SGNiUWFNRnhCSmxIRFQvYW1Wa2YrbndNNUJHZTVLSHlWNWZXcWt1U0lM?=
+ =?utf-8?B?NHpYOExZdzZBWGU5SWY0V1RHM0FrYlA5VHN1MGUvTGRTR1BsKzZLNDRKV01h?=
+ =?utf-8?B?SnlzQmJndkJ3NnE0K3NoV01ZdlYySE1FV2JvY0p5bTViMVluRGt0dFJHUGZP?=
+ =?utf-8?B?SlRxRCtzdVRrRVo3UUlvaGJXOUUxMXV3R25iK3ZuZTZHTnh6cU14S2xHRmMy?=
+ =?utf-8?B?ZXE1KzUxMXI1ZEVJM0t3Wng4VE1Xa1JRaTJMU05wRTNNVVg1SE9SMEg2SEhL?=
+ =?utf-8?B?dEsvRTZWZURpcjRERzBYcFArclFHRllYZ2duSEU1dlppU3M1d0dYd0s3dlQy?=
+ =?utf-8?B?QnlHTXIwcWlWb0hUQ2pobkZSRXRTMWUwcWUzVktOWlFra2ZCRlBBaUNTYklG?=
+ =?utf-8?B?aTVXaWo0c0FoUXdMYndIeTcyd3loRXZHd1huQVpPbnVtRUl4eFprNTNqSXls?=
+ =?utf-8?B?blZzalcvWTI0eHVYa0lIQ1NERnc5V1ljOVVacWh3ZnFZdk0vN3V4S2hKTU43?=
+ =?utf-8?B?dFE0a2d2cHJpZU9PYXFYM0orU2VtSFJzamdSSG40dVN4WjJrK0ppbWlDa0lF?=
+ =?utf-8?B?TnIvb2taV1J3RUM2NTExU3VUaVVpUGk3bXhtWWl5YzN1c3BpMklYd0YzRnVJ?=
+ =?utf-8?B?V3VXNWxjL2xqY0NRbUZRVnpaQWd1S2tocUE4T0ZqSXRLWG12RXZ2KzJqM3pz?=
+ =?utf-8?B?U0pMOWNFWEN1TmZ0MkVJbTFEcXZPQ29JMjJoblhvWm9PVXRDVTRTamRtUFF0?=
+ =?utf-8?B?bmJJVlJIb1M2RGk1bHJ5TXBkN3YveWdiVys3Z1Fvc2VmeXl2dmc3QlZFMUk4?=
+ =?utf-8?B?QzF4MzBaSHgxNjh2T3lkbHV0aXN0d01RT01GYmsxbzB1cndrb1FFZVl0aitn?=
+ =?utf-8?B?eCtSQllLQ2V0SmNFazk4SG5lZVVMMTJlbU1SOEtFbUMzVkhCakpmY3VYVnFh?=
+ =?utf-8?B?d1dTRlhZREV0TWxYckNJSUJYZmJubGhsQjdVWW5GMVdhaSt1Q3h6S21Cd3VW?=
+ =?utf-8?B?MHkxLzFCSEtKamRlQTZ3eHpHSHdMaU9GbTZwajh3SVpVYnVYQ1diL0JPanV4?=
+ =?utf-8?B?b0h2aWdjbEZNTEhoaHhtYmpLVlUrenFRNTIzUkdDQ3NZTXdJZjhqTHFsTW9R?=
+ =?utf-8?B?RWUxdjRKWVhpT2xvL3Z0VVc5UkJRYWNxaEhVYnI4N0RXRzZFWkRmU2ZlUTBq?=
+ =?utf-8?B?djlETm5DK2tpelpZZDhORWh0ZjRKRVBvYWNUYUpubHRESXd2dk9OYXFWUDhs?=
+ =?utf-8?B?OWlWQ0thcXBQSkFEeGJVOGFVWmFlNGg5ekZmNkpkUEIzMDhOS09VekhRaEIv?=
+ =?utf-8?B?dGFTUHhHSmtwMEtaN3lKTWtUWFgrQUlwUXhUbWJoRW43a2VCS1JhK3NvR0pj?=
+ =?utf-8?B?alEzakFvMGVJU24zZ3hvOTJIblVXTDRMWkZyYjc4SWZ4aDhPL2lmOWpvbEVL?=
+ =?utf-8?B?ZS9mbDg4SDQyU25Ld0ZhSG9sMDVId3VzOVBCNTNReUhIT1Nsenp3a2RVNFNQ?=
+ =?utf-8?B?WmlDNG53b0NUMDl2OXZNZkFUdlorN0ZNY2ZySUd1Y0IzWEFGdUxIaThCZkxU?=
+ =?utf-8?B?Zkozb09qR08yM2Nad0txL2hWR1YvdGxpZ1BkZUVhWWRtb01kZkswd3VLdWpl?=
+ =?utf-8?B?eGh1a0dDYXRHTG9zUDlOQ2dhTU1CVmFNWEFUUUx6RHYwZUFlckZ5Z1FyeC91?=
+ =?utf-8?B?cFVSNGFSbHloeGRYVmZVV2FwWTRYZEE3VHZHKzhtdE5Ydlc2bHc4MU1NaU1s?=
+ =?utf-8?B?OEsyNFI3VkFlUzlxS0JRbGdGa1phZU1uRnh6MmJjQjhGNGxtUDNqcHdvU2hu?=
+ =?utf-8?B?VVd2K3M3NmFjbkhiZ3kvYlA0RUI0cTNORW4xQURxa08xcElSTXdkdnNXK1Q1?=
+ =?utf-8?B?OC9VTlV2ZXpDK3FLZktNTENqMTJ4VkplV25reEF6TmZzZjRJMmVULy9sUk8v?=
+ =?utf-8?B?Y3Z6V296Y2pxb2xLM2NvQitiRUJZUmFnNWR3NWNkK1lwU0JTRXF5TjZjNXZR?=
+ =?utf-8?B?a3BONjJqWThnRUYvL3ZMSDN6dU9EOEZ4dW1qUGZHSk9ncGV2ODhDLzMzY0cz?=
+ =?utf-8?B?SVBzcUhUZlpTOERhV2V1VHRuZzh0RDNQSC9WMmFWWXpHZnkxMDQycjN1cjF4?=
+ =?utf-8?B?QU9qckViQndzN2kyZDd2Ylg1RTJaU2NwT0J5UkpvNWRqOG00R3ZIVlErdDFR?=
+ =?utf-8?Q?BPDLD7FDn3ZRQy6lNuCnaTeYwevFFbxiU9jVF?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a304176d-7efa-44c0-2fb5-08df522bd731
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:27:15.9299
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DDaGh4jwFLukf5Ds/L2MSzW+7NAHYW0546hLLuVIuq3E5/bFuN1CDpCS8Ro5XY85/MxClFQx7uiMGHB9I5+xOHcP8SWfbSqb/9/wEfL7WQXR24+QzKsL2aT3aIuaJa1w
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB12210
 
-Hi Julian
+On Fri, Dec 04, 2026 at 03:22:39PM +0100, Markus Elfring wrote:
+> From: Markus Elfring <elfring@users.sourceforge.net>
+> Date: Fri, 4 Dec 2026 15:00:34 +0100
+>
+> Replace the combination of devm_clk_get() and clk_prepare_enable()
+> by a devm_clk_get_enabled() call.
 
-On Thu, Dec 3, 2026 at 5:58=E2=80=AFPM Julian Braha <julianbraha@gmail.com>=
- wrote:
+Nit: Need a empty line between paragraph.
+
+> Delete a clk_disable_unprepare() call on an error handling path
+> and in the implementation of the function “nwl_pcie_remove”.
+> Drop the label “err_clk”.
 >
-> Currently, the ALPHA_LARGE_VMALLOC config option can never be enabled,
-> meaning that all references to it are dead code.
+> This issue was detected by using the Coccinelle software.
 >
-> As Al explained [1], the code for a larger vmalloc area set up only the
-> first PGD slot at boot. It added PGD entries on demand and relied on the
-> page fault handler to copy a missing entry into the faulting address
-> space. That synchronization was racy.
->
-> The 8 GiB vmalloc area fits in one PGD slot. callback_init() sets up that
-> entry at boot, and pgd_alloc() copies it into each new address space.
-> Later vmalloc updates use the lower-level page tables that all address
-> spaces share.
->
-> Let's remove this dead option and its associated code.
->
-> This dead code was found by kconfirm, a static analysis tool for Kconfig.
->
-> Link: https://lore.kernel.org/all/20251130030146.GN3538@ZenIV/ [1]
-> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
 > ---
-> Changes since v1:
-> - add Al's rationale and link to RFC (Magnus)
-> - clarify comment in callback_init() (Magnus)
+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
 >
-> Link to v1:
-> https://lore.kernel.org/all/20260816143835.1068971-1-julianbraha@gmail.co=
-m/
-> ---
->  arch/alpha/Kconfig               | 15 ---------------
->  arch/alpha/include/asm/pgtable.h |  4 ----
->  arch/alpha/mm/fault.c            | 24 ------------------------
->  arch/alpha/mm/init.c             | 10 ++--------
->  4 files changed, 2 insertions(+), 51 deletions(-)
+> V2:
+> Frank Li and Manivannan Sadhasivam requested a different change description.
 >
-> diff --git a/arch/alpha/Kconfig b/arch/alpha/Kconfig
-> index 79700e350603..e78174c8d990 100644
-> --- a/arch/alpha/Kconfig
-> +++ b/arch/alpha/Kconfig
-> @@ -520,21 +520,6 @@ config ALPHA_WTINT
 >
->           If unsure, say N.
+>  drivers/pci/controller/pcie-xilinx-nwl.c | 13 ++-----------
+>  1 file changed, 2 insertions(+), 11 deletions(-)
 >
-> -# LARGE_VMALLOC is racy, if you *really* need it then fix it first
-> -config ALPHA_LARGE_VMALLOC
-> -       bool
-> -       help
-> -         Process creation and other aspects of virtual memory management=
- can
-> -         be streamlined if we restrict the kernel to one PGD for all vma=
-lloc
-> -         allocations.  This equates to about 8GB.
+> diff --git a/drivers/pci/controller/pcie-xilinx-nwl.c b/drivers/pci/controller/pcie-xilinx-nwl.c
+> index 0dee19fa24ca..fd134317e9c4 100644
+> --- a/drivers/pci/controller/pcie-xilinx-nwl.c
+> +++ b/drivers/pci/controller/pcie-xilinx-nwl.c
+> @@ -844,20 +844,14 @@ static int nwl_pcie_probe(struct platform_device *pdev)
+>  		return err;
+>  	}
+>
+> -	pcie->clk = devm_clk_get(dev, NULL);
+> +	pcie->clk = devm_clk_get_enabled(dev, NULL);
+>  	if (IS_ERR(pcie->clk))
+>  		return PTR_ERR(pcie->clk);
+>
+> -	err = clk_prepare_enable(pcie->clk);
+> -	if (err) {
+> -		dev_err(dev, "can't enable PCIe ref clock\n");
+> -		return err;
+> -	}
 > -
-> -         Under normal circumstances, this is so far and above what is ne=
-eded
-> -         as to be laughable.  However, there are certain applications (s=
-uch
-> -         as benchmark-grade in-kernel web serving) that can make use of =
-as
-> -         much vmalloc space as is available.
-> -
-> -         Say N unless you know you need gobs and gobs of vmalloc space.
-> -
->  config VERBOSE_MCHECK
->         bool "Verbose Machine Checks"
+>  	err = nwl_pcie_phy_enable(pcie);
+>  	if (err) {
+>  		dev_err(dev, "could not enable PHYs\n");
+> -		goto err_clk;
+> +		return err;
+>  	}
 >
-> diff --git a/arch/alpha/include/asm/pgtable.h b/arch/alpha/include/asm/pg=
-table.h
-> index e96fcafc3f00..afedfda13543 100644
-> --- a/arch/alpha/include/asm/pgtable.h
-> +++ b/arch/alpha/include/asm/pgtable.h
-> @@ -50,11 +50,7 @@ struct vm_area_struct;
->  /* Number of pointers that fit on a page:  this will go away. */
->  #define PTRS_PER_PAGE  (1UL << (PAGE_SHIFT-3))
+>  	err = nwl_pcie_bridge_init(pcie);
+> @@ -889,8 +883,6 @@ static int nwl_pcie_probe(struct platform_device *pdev)
 >
-> -#ifdef CONFIG_ALPHA_LARGE_VMALLOC
-> -#define VMALLOC_START          0xfffffe0000000000
-> -#else
->  #define VMALLOC_START          (-2*PGDIR_SIZE)
-> -#endif
->  #define VMALLOC_END            (-PGDIR_SIZE)
->
->  /*
-> diff --git a/arch/alpha/mm/fault.c b/arch/alpha/mm/fault.c
-> index a46553b5e7d9..1d49776333d6 100644
-> --- a/arch/alpha/mm/fault.c
-> +++ b/arch/alpha/mm/fault.c
-> @@ -153,10 +153,6 @@ handle_page_fault(unsigned long address, unsigned lo=
-ng mmcsr,
->         if (!mm || faulthandler_disabled())
->                 goto no_context;
->
-> -#ifdef CONFIG_ALPHA_LARGE_VMALLOC
-> -       if (address >=3D TASK_SIZE)
-> -               goto vmalloc_fault;
-> -#endif
->         if (user_mode(regs))
->                 flags |=3D FAULT_FLAG_USER;
->         perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
-> @@ -289,26 +285,6 @@ handle_page_fault(unsigned long address, unsigned lo=
-ng mmcsr,
->                                                : "access violation");
->         force_sig_fault(SIGSEGV, si_code, (void __user *) address);
->         return;
-> -
-> -#ifdef CONFIG_ALPHA_LARGE_VMALLOC
-> - vmalloc_fault:
-> -       if (user_mode(regs))
-> -               goto do_sigsegv;
-> -       else {
-> -               /* Synchronize this task's top level page-table
-> -                  with the "reference" page table from init.  */
-> -               long index =3D pgd_index(address);
-> -               pgd_t *pgd, *pgd_k;
-> -
-> -               pgd =3D current->active_mm->pgd + index;
-> -               pgd_k =3D swapper_pg_dir + index;
-> -               if (!pgd_present(*pgd) && pgd_present(*pgd_k)) {
-> -                       pgd_val(*pgd) =3D pgd_val(*pgd_k);
-> -                       return;
-> -               }
-> -               goto no_context;
-> -       }
-> -#endif
+>  err_phy:
+>  	nwl_pcie_phy_disable(pcie);
+> -err_clk:
+> -	clk_disable_unprepare(pcie->clk);
+>  	return err;
 >  }
 >
->  asmlinkage noinstr void
-> diff --git a/arch/alpha/mm/init.c b/arch/alpha/mm/init.c
-> index 6c28947d6e2d..d6b9b8418543 100644
-> --- a/arch/alpha/mm/init.c
-> +++ b/arch/alpha/mm/init.c
-> @@ -45,12 +45,7 @@ pgd_alloc(struct mm_struct *mm)
->         ret =3D __pgd_alloc(mm, 0);
->         init =3D pgd_offset(&init_mm, 0UL);
->         if (ret) {
-> -#ifdef CONFIG_ALPHA_LARGE_VMALLOC
-> -               memcpy (ret + USER_PTRS_PER_PGD, init + USER_PTRS_PER_PGD=
-,
-> -                       (PTRS_PER_PGD - USER_PTRS_PER_PGD - 1)*sizeof(pgd=
-_t));
-> -#else
->                 pgd_val(ret[PTRS_PER_PGD-2]) =3D pgd_val(init[PTRS_PER_PG=
-D-2]);
-> -#endif
+> @@ -899,7 +891,6 @@ static void nwl_pcie_remove(struct platform_device *pdev)
+>  	struct nwl_pcie *pcie = platform_get_drvdata(pdev);
 >
->                 /* The last PGD entry is the VPTB self-map.  */
->                 pgd_val(ret[PTRS_PER_PGD-1])
-> @@ -147,9 +142,8 @@ callback_init(void * kernel_end)
->            On systems with larger consoles, additional pages will be
->            allocated as needed during the mapping process.
+>  	nwl_pcie_phy_disable(pcie);
+> -	clk_disable_unprepare(pcie->clk);
+>  }
 >
-> -          In the case of not SRM, but not CONFIG_ALPHA_LARGE_VMALLOC,
-> -          we need to allocate the PGD we use for vmalloc before we start
-> -          forking other tasks.  */
-> +          With or without SRM, the vmalloc PGD entry must be set up earl=
-y
-> +          so pgd_alloc() can copy it into each new address space.  */
->
->         two_pages =3D (void *)
->           (((unsigned long)kernel_end + ~PAGE_MASK) & PAGE_MASK);
+>  static struct platform_driver nwl_pcie_driver = {
 > --
-> 2.56.0
+> 2.56.1
 >
-
-Thanks for the update. Built and boot-tested on my three-CPU ES40.
-A vmalloc/fork stress test passed across all three CPUs: 3,300 forked
-processes and 13,200 allocation/check/free cycles, checking mappings
-created before and after fork. No failures or new kernel errors.
-
-Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
-Tested-by: Magnus Lindholm <linmag7@gmail.com>
-
-Thanks,
-Magnus
