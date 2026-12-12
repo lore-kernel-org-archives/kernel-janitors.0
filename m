@@ -1,73 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008780;
-	b=jbUdO0y/hj1yZfy9q24nfNPULL8U5A/m2Lq2/F6OrY+LrMx6S/FYVa6SkSlLW09kWAvW
-	 sQaepTX3Kk6yz+/fh9E4qjhRWgxNXvgnbDsu/NoBvNjU0jm0gcp+JC2zqak8qaLHkElQR
-	 Dd6vqBXyLLbpubtI04bQjbheqFfk45LWCjQNt1apPJcsVj4d5hf9XfYltMzZ71wRbumEi
-	 3UjTzYeZr97WwWrkBESbXEdXaciZ2B3GIE152JyziUf4AW194wWSa/B8HxP+9nYVAAtXJ
-	 29CBtPXH2Xx55/JL2JyHnYkkYmvPrA/jhapmRFl43ArUgyKv5KoIPP3OxCR6vOl41kQ==
+	t=1797082047;
+	b=X6B+fHvjajtyqo22jUTWaEBBg2tTc8jtVPAKr278uzMi0/kkQfpf+MI+TTLyOwEgvpXz
+	 s9rCO7nxEui/66AOcmRVTcKA8CAiCvCv9bKp2wSjIrOdAQO0BSLyW7oO/YNWYvSsAkVef
+	 ii7rEYWkCyohAOv9X7NOwBPfB7aQNzXC/S9Ma23LptmtwXIE0H7Y5kxIOGo+fQFkkXSPA
+	 HUc/HNdutfObu/7REU6yfbjpSBuS8+g6KxIv7dq5HSBQKCHQrWWWF5vwngdDqfwAyVCiv
+	 WZBNhA3+xIuk1d6Um18HAgb5QUrDhMji8gQcrcz3xyAPxMroRAbUmV6zntm03FfK4Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008780;
-	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
-	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=;
-	b=bUsN3oCRPoyAx2aUAu9Mksa2Zja+RY76/HaL4wud0JWzen44pPTBTvHhkCMHu9y8rGwd
-	 hqu1pWIk8Ca5wxJ8l9+L90m4ws0OYisoxc/dsQtTo6omo2wM1xOXBuQDieuqnwUjRERve
-	 eecZTcJyMinGFAgyykAPZC5Hrn2Vo/yO4KgllYmPuU3Hc8WqABzPtqmtClZe9SNIMekb+
-	 x0qV0zOUlBwBh1CmYwUNR07DpA2+/t5Ks2wLuyKzGHcsqd7wvtXsiVuPFbM6HssfQndur
-	 NSMYrt21HWTWDs70TS8ml/zQnnp/1Avm0FkS3TJAIjDXqvENw29OKBCBYWaLAR4lLAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082047;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+EBTWIeYkdlza4UQXiABRH1OEQ4eob2No/z4ThUJA70=;
+	b=TosUceeN4b9iCCvHU8k7uJoKwQiid/T1rgagwXO4S10g83fh711Df8w5B1lG2gkYQXn3
+	 4eZtNCXqv68ijXiq/whvW3zB5Z4dj/qhNcfKTx9UjWJK00H8e0iRfwnd5W9gux2RkW3bc
+	 ylwltN4ctRVBAx7mWoPbWBp+Csf6yiJHvJZcgj+66zgW0oP5gXRGXY+l9qciQdxIDQcR2
+	 4PgHaOD4ToNy+zwDdqVeO1ii6D33Ba9Vu+DExelYL2RDp/+D3R+5tMwn0XRWmu1165Ht9
+	 xzZnzw9l8jH+GGdj6dpZwSSiLrsq3WFGBvYaGZPDidmnf2qGnvJncUgjWvzq8aU0JDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wanadoo.fr;
-	spf=pass smtp.mailfrom=wanadoo.fr;
-	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b="mcVcJZ/G";
-	arc=none smtp.remote-ip=80.12.242.72
-Received: from smtp.smtpout.orange.fr (smtp-72.smtpout.orange.fr [80.12.242.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=CPZ6WP5v;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5B6606A33E;
-	Fri, 11 Dec 2026 17:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A5B6606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0580D606A31A;
+	Sat, 12 Dec 2026 13:27:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0580D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=mcVcJZ/G
-Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
-	by smtp.orange.fr with ESMTPSA
-	id c44QxmnwFxvp9c44QxQ8pm; Fri, 11 Dec 2026 18:06:11 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
-	s=t20230301; t=1797008771;
-	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=mcVcJZ/GqpvMvVODi111YRco5L2EfrY6J6sY7B9Uazs7zJt372zQ1fbtVTU3t2Y3M
-	 W/qp4Bhb6yuRflxVuxeWzH6sf0uAI6Z7cJR18HxkGE5EyP2pky4odrTJBTCmRlQkLN
-	 pZx24WSXYsOBeEd+WK0iepen5Vfhm7xwEVRxIyTASBCO42vGB6P74L6oGtBh1Leply
-	 liUht7XQo0071rnVuboEjnOnxaLsYrff2LUzRgj0f+DX4nJLIEm/7reGUSFX0d44ys
-	 F3lf9rQbxs+8hHdGJRdvmIF5hi0WYAeltyEceYkD7BqvcegXMCKkKPc77i2MfKgRep
-	 iXzxKauvjwYPw==
-X-ME-Helo: device-42.home
-X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
-X-ME-Date: Fri, 11 Dec 2026 18:06:11 +0100
-X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Andrei Simion <andrei.simion@microchip.com>,
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=CPZ6WP5v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=+EBTWIeYkdlza4UQXiABRH1OEQ4eob2No/z4ThUJA70=;
+  b=CPZ6WP5vzl/AyUlY7TjufYQ34mzoIOj3WOuAlKgSCW0XiV7mzJRnKn+E
+   CzD8qHTyCraYhwGlfVt4SVp2uoLE0yUErq5yhZCXhGFZjLcKgBiojlmf7
+   7sTuH+gp4wQh2hKk4wVTz5s2VBpkrkiruOHpwDNWnlU2JtbfR+YWJO7xm
+   A=;
+X-CSE-ConnectionGUID: RKmouK3oTzuTJCyxZgU2bg==
+X-CSE-MsgGUID: npAotpgnS6mAYo2jBNiVKg==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=Julia.Lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,96,1794870000"; 
+   d="scan'208";a="165493483"
+Received: from i80.paris.inria.fr (HELO i80.paris.inria.fr.) ([128.93.102.196])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 14:27:18 +0100
+From: Julia Lawall <Julia.Lawall@inria.fr>
+To: Daniel Mack <daniel@zonque.org>
+Cc: kernel-janitors@vger.kernel.org,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>,
 	Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-kernel@vger.kernel.org,
-	kernel-janitors@vger.kernel.org,
-	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] ASoC: atmel: Constify struct snd_kcontrol_new
-Date: Fri, 11 Dec 2026 18:03:30 +0100
-Message-ID: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
-X-Mailer: git-send-email 2.56.1
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: mmp-sspa: add missing clk_puts
+Date: Sat, 12 Dec 2026 14:27:11 +0100
+Message-Id: <20261212132711.2610198-1-Julia.Lawall@inria.fr>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: kernel-janitors@vger.kernel.org
 List-Id: <kernel-janitors.vger.kernel.org>
 List-Post: <mailto:kernel-janitors@vger.kernel.org>
@@ -79,59 +75,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-'struct snd_kcontrol_new' is not modified in these drivers.
+In the non-OF case, two clocks are gotten without using devm functions.
+Add the corresponding clk_put error handling code, analogous to the
+remove function.
 
-Constifying these structures moves some data to a read-only section, so
-increases overall security, especially when the structure holds some
-function pointers.
+Problem found using Coccinelle.
 
-On a x86_64, with allmodconfig:
-Before:
-======
-   text	   data	    bss	    dec	    hex	filename
-  32739	  11424	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
-  25972	  10416	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
+Fixes: fa375d42f0e5 ("ASoC: mmp: add sspa support")
+Signed-off-by: Julia Lawall <Julia.Lawall@inria.fr>
 
-After:
-=====
-   text	   data	    bss	    dec	    hex	filename
-  33507	  10656	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
-  26260	  10128	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
-
-Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
 ---
-Compile tested only.
----
- sound/soc/atmel/mchp-spdifrx.c | 2 +-
- sound/soc/atmel/mchp-spdiftx.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/pxa/mmp-sspa.c |   14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/atmel/mchp-spdifrx.c b/sound/soc/atmel/mchp-spdifrx.c
-index e37470165717..761ae02fdddc 100644
---- a/sound/soc/atmel/mchp-spdifrx.c
-+++ b/sound/soc/atmel/mchp-spdifrx.c
-@@ -884,7 +884,7 @@ static int mchp_spdifrx_rate_get(struct snd_kcontrol *kcontrol,
- 	return ret;
+diff --git a/sound/soc/pxa/mmp-sspa.c b/sound/soc/pxa/mmp-sspa.c
+index 8219464e4384..9c6baf496e03 100644
+--- a/sound/soc/pxa/mmp-sspa.c
++++ b/sound/soc/pxa/mmp-sspa.c
+@@ -520,8 +520,8 @@ static int asoc_mmp_sspa_probe(struct platform_device *pdev)
+ 
+ 		sspa->sysclk = clk_get(NULL, "mmp-sysclk");
+ 		if (IS_ERR(sspa->sysclk)) {
+-			clk_put(sspa->audio_clk);
+-			return PTR_ERR(sspa->sysclk);
++			ret = PTR_ERR(sspa->sysclk);
++			goto err_sysclk;
+ 		}
+ 	}
+ 	platform_set_drvdata(pdev, sspa);
+@@ -542,12 +542,20 @@ static int asoc_mmp_sspa_probe(struct platform_device *pdev)
+ 	ret = devm_snd_soc_register_component(&pdev->dev, &mmp_sspa_component,
+ 					      &mmp_sspa_dai, 1);
+ 	if (ret)
+-		return ret;
++		goto err_reg;
+ 
+ 	pm_runtime_enable(&pdev->dev);
+ 	clk_prepare_enable(sspa->audio_clk);
+ 
+ 	return 0;
++
++err_reg:
++	if (pdev->dev.of_node)
++		return ret;
++	clk_put(sspa->sysclk);
++err_sysclk:
++	clk_put(sspa->audio_clk);
++	return ret;
  }
  
--static struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
-+static const struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
- 	/* Channel status controller */
- 	{
- 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
-diff --git a/sound/soc/atmel/mchp-spdiftx.c b/sound/soc/atmel/mchp-spdiftx.c
-index 0406a11caf7d..cce01e9e2c22 100644
---- a/sound/soc/atmel/mchp-spdiftx.c
-+++ b/sound/soc/atmel/mchp-spdiftx.c
-@@ -664,7 +664,7 @@ static int mchp_spdiftx_subcode_put(struct snd_kcontrol *kcontrol,
- 	return changed;
- }
- 
--static struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
-+static const struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
- 	/* Channel status controller */
- 	{
- 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
--- 
-2.56.1
+ static void asoc_mmp_sspa_remove(struct platform_device *pdev)
 
