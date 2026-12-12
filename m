@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097238;
-	b=jBFfHdOni+T/M3IX5mrehzcqU8SxuH8FsWgLnIfK59UZP9MZTxtNx9IIDpPmODWO30x8
-	 RG0cgZ0ZNIW3hgMTc51sRjGDMFcsVmbLgXmA6lL+A2lYLIUJU5K5HpLksFYSeGB3+Qry2
-	 GRcuiyejFP2Wn1C3OgDHogcBHYvAuH4FewqLmqNw3B4AqNt0IV+4X/z+z3p97nUiIz+k7
-	 apSGm6YZ/tZrzckEunPTEipE3evlMrNkzlSnpuMT/PqjPiuB7ztm9jLJRy9XuhH9xReBs
-	 0r4q8GLtXFwigOGwS5BeBBZah+Fme+DNuy+SWTCmHE02CdCx4XXauLItrUfEFZgPMfA==
+	t=1797118649;
+	b=SQOM++MAFOEt3KtzCU76huWZDQ4TmXBYKWBNpvAyq9Osew1F6wIMV52Ol049D/MsrDj7
+	 KM2Uau3/uWAnOzqM8MXaTWeeqO3cOVDroNHhdoOW3fgMYtjR/rK9VxICCNXH2G5zaA62u
+	 trptC6fE6cirfs3DsPl/c/HaRTAHLlg2TYpqAnGCwtRS74XaGbXlnRaGbm3NIBqj5vaqc
+	 1/VTz84cGtjXCUTIP7+0C1rLTJj35IAjGaFGB3VZPD/XEjDR7zv2QHhuG27ysxvTQ2yvB
+	 8fwql/jxxMZf3x7B6IUSLtFVY7IhG09TH0CFhzEy9ez/3kub7BEVI8cFFsNRNaZuyRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097238;
-	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
-	 X-ME-IP:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SA2Iu6bx3Z18dJQ7deKzkJyFrKBacE6GPV2RQlt9y8o=;
-	b=fl1RI1qabFBChg1+MCc6NN3Uc436Z98CG2kRlgYmMQwO51HTmO1kdlsbJKD4byP0sM06
-	 DqKwkWjWNvebsWggM4rpXGzjtoZ7BtwDxWPgvXxufxBPOFLslVO1jNwrRKJYtgcCENRC6
-	 qpsD23EKNwCXLFe6Df43/6TSv2oNau0suIlb7qgHjXS1n4jhnkaNqH2qZL7XWa2IKmjsx
-	 MKi0UOBDk57/P7a89XUmS6XTmdKdcebBMJCw0M0PI+kLqv4ew59YvP38BjU/NP5g2GmnN
-	 A+oC7CjJ3BwcX0umfG4Uirf8UACtfbipGTffHp+FGLfTDpBBMVpIiO2QJ0JU8YyJ97A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797118649;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=SweNGSXXXdBQhoVw0ukdltdTzGUUdYSA1jZv688cmzI=;
+	b=W+F6YdIr/pGR5DEblnPLsVQbMOG2Ro/iFwiPwhL5DlSlzC3HV49kJGDImgYoq6NzlOJo
+	 HKQtAPE10kRJmhqJTuEzCziJjUg0GRUXtPDEOs4jnL3gUlY2Gv6bbXfkFWlL5wIuOPeTw
+	 cRPDNERvNSj/agt5O9P9ByKkELnFeOuYG3uwpJLqlPU0Py1AIL5T5LFs8bWFlfwBchgrf
+	 wkjCn4r+486fbcokMjglyWr/SK1j9dhecRFxt19WzRyCTVThxyCXQQzqENpjRjoPlPMIE
+	 paeHYfjQH0WIQcY4O7u26g0ff9WcrmxSTrKxLHlAiDXDBXB0DvPU3lG2lyjPOpyQfSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wanadoo.fr;
-	spf=pass smtp.mailfrom=wanadoo.fr;
-	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=gN5SIYzB;
-	arc=none smtp.remote-ip=80.12.242.74
-Received: from smtp.smtpout.orange.fr (smtp-74.smtpout.orange.fr [80.12.242.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jqy2/R6L";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C23F606A31A;
-	Sat, 12 Dec 2026 17:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C23F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323BE606A325;
+	Sat, 12 Dec 2026 23:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=gN5SIYzB
-Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
-	by smtp.orange.fr with ESMTPSA
-	id cR5AxDIvnnXwPcR5AxX7da; Sat, 12 Dec 2026 18:40:28 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
-	s=t20230301; t=1797097228;
-	bh=SA2Iu6bx3Z18dJQ7deKzkJyFrKBacE6GPV2RQlt9y8o=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=gN5SIYzB8UlqXhM9Y7rzjdrWnwFq59BjNjKgAfC1d9c54rPsQZVjJegjTVzCFp83/
-	 tZBW1xSLslp0VuClGkxbXo6X9r+ayi/M3PzJhB87NNOeQ+6qan2FuLOyZfL+1hGzgJ
-	 viFG64AZX1LX9oZ2kQvMrR7PipMbqdu6R/C5HXn8oTO8oTi2f9gZ2QRX9uIoRLJd/B
-	 vym/7C/Q+Mg6zysZH7bVL6XK43OtN59KmZuRhoaYP7nrOjOb7QLiiKfBwlDKWhUFuE
-	 jpgCqlpqV988+FXh7phQymicn7Ck8piRYqGVYdG0e90m5fnVl8PNcxBaG+Tp2GeCxj
-	 3c94skcgsfigw==
-X-ME-Helo: device-42.home
-X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
-X-ME-Date: Sat, 12 Dec 2026 18:40:28 +0100
-X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-To: Ming Qian <ming.qian@nxp.com>,
-	Zhou Peng <eagle.zhou@nxp.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	kernel-janitors@vger.kernel.org,
-	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
-	linux-media@vger.kernel.org
-Subject: [PATCH] media: amphion: Constify struct vpu_inst_ops
-Date: Sat, 12 Dec 2026 18:40:15 +0100
-Message-ID: <61bc20c9258bca9ddd8d964e6197c9939f21ea87.1797097197.git.christophe.jaillet@wanadoo.fr>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqy2/R6L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9163F1F01564;
+	Sat, 12 Dec 2026 23:37:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797118648;
+	bh=SweNGSXXXdBQhoVw0ukdltdTzGUUdYSA1jZv688cmzI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jqy2/R6L6bzV//rfUU7+w1KNWCLSpPFIYE9FpomlyVzqY+ZCJbEkbrbO9NSydr95R
+	 DsHafWOiH6UH9feWRZP/lrWrC6eTUYFlK4aaTx8a1/TpvXkEegnESthhNBixv8vd41
+	 iwih37F0r7+0PrCwV+ptV6lXc+9kTW/b3qXKDa+G5Vyqtc+gv/iSqiMdUA8TRXZGnE
+	 QgKedW6HLU171dpQrk+lHw4+rV2d+g1GzXrhQ2nbWQ4f/FEIToH9bVJJH0MP45sDBH
+	 NBA9iEEBzCMD+8s+3iKFbRiQBXIsmHLDTmPyq5iu4FGf6hl79MrRBoQ59yW7vU0eGv
+	 cw7qz6Sg8JEzQ==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 654FA37E4D61; Sat, 12 Dec 2026 23:37:26 +0000 (GMT)
+Date: Sat, 12 Dec 2026 23:37:26 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Julia Lawall <Julia.Lawall@inria.fr>
+Cc: Shenghao Ding <shenghao-ding@ti.com>, kernel-janitors@vger.kernel.org,
+	Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: tas2783A: use non-devm function
+Message-ID: <4387b10b-a9c0-4172-8549-17cb4efaaf0d@sirena.org.uk>
+References: <20261212144114.2612701-1-Julia.Lawall@inria.fr>
 X-Mailing-List: kernel-janitors@vger.kernel.org
 List-Id: <kernel-janitors.vger.kernel.org>
 List-Post: <mailto:kernel-janitors@vger.kernel.org>
@@ -71,75 +62,33 @@ List-Unsubscribe: <mailto:kernel-janitors+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kernel-janitors+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Mjp3bqXLFMOF7kHG"
+Content-Disposition: inline
+In-Reply-To: <20261212144114.2612701-1-Julia.Lawall@inria.fr>
+X-Cookie: snafu = Situation Normal All F%$*ed up
 
-'struct vpu_inst_ops' is not modified in these drivers.
 
-Constifying these structures moves some data to a read-only section, so
-increases overall security, especially when the structure holds some
-function pointers.
+--Mjp3bqXLFMOF7kHG
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On a x86_64, with allmodconfig:
-Before:
-======
-   text	   data	    bss	    dec	    hex	filename
-  96168	  19184	     64	 115416	  1c2d8	drivers/media/platform/amphion/vdec.o
-  57253	  10056	    128	  67437	  1076d	drivers/media/platform/amphion/venc.o
+On Sat, Dec 12, 2026 at 03:41:14PM +0100, Julia Lawall wrote:
+> Tas_init is called from the end of the probe function.
+> snd_soc_register_component is the last potentially failing call that
+> tas_init makes, so the devm function doesn't provide any value for the
 
-After:
-=====
-   text	   data	    bss	    dec	    hex	filename
-  96392	  18960	     64	 115416	  1c2d8	drivers/media/platform/amphion/vdec.o
-  57477	   9832	    128	  67437	  1076d	drivers/media/platform/amphion/venc.o
+This doesn't apply against current code, please check and resend.
 
-Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
----
-Compile tested only.
----
- drivers/media/platform/amphion/vdec.c | 2 +-
- drivers/media/platform/amphion/venc.c | 2 +-
- drivers/media/platform/amphion/vpu.h  | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+--Mjp3bqXLFMOF7kHG
+Content-Type: application/pgp-signature; name="signature.asc"
 
-diff --git a/drivers/media/platform/amphion/vdec.c b/drivers/media/platform/amphion/vdec.c
-index 75808482d090..1d8c2da58c5d 100644
---- a/drivers/media/platform/amphion/vdec.c
-+++ b/drivers/media/platform/amphion/vdec.c
-@@ -1878,7 +1878,7 @@ static int vdec_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
- 	return num;
- }
- 
--static struct vpu_inst_ops vdec_inst_ops = {
-+static const struct vpu_inst_ops vdec_inst_ops = {
- 	.ctrl_init = vdec_ctrl_init,
- 	.check_ready = vdec_check_ready,
- 	.buf_done = vdec_buf_done,
-diff --git a/drivers/media/platform/amphion/venc.c b/drivers/media/platform/amphion/venc.c
-index 2ba4ae20f829..8b89d1ff76e4 100644
---- a/drivers/media/platform/amphion/venc.c
-+++ b/drivers/media/platform/amphion/venc.c
-@@ -1242,7 +1242,7 @@ static int venc_get_debug_info(struct vpu_inst *inst, char *str, u32 size, u32 i
- 	return num;
- }
- 
--static struct vpu_inst_ops venc_inst_ops = {
-+static const struct vpu_inst_ops venc_inst_ops = {
- 	.ctrl_init = venc_ctrl_init,
- 	.check_ready = venc_check_ready,
- 	.input_done = venc_input_done,
-diff --git a/drivers/media/platform/amphion/vpu.h b/drivers/media/platform/amphion/vpu.h
-index bfd171a3ded4..780fe9251599 100644
---- a/drivers/media/platform/amphion/vpu.h
-+++ b/drivers/media/platform/amphion/vpu.h
-@@ -256,7 +256,7 @@ struct vpu_inst {
- 	unsigned long cmd_seq;
- 	atomic_long_t last_response_cmd;
- 
--	struct vpu_inst_ops *ops;
-+	const struct vpu_inst_ops *ops;
- 	const struct vpu_format *formats;
- 	struct vpu_format out_format;
- 	struct vpu_format cap_format;
--- 
-2.56.1
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax3atgAKCRAv73Ows9A4
+ibFoAQCQu4cmXCMi5X2nWWRqhZueG6TmJToOHB+DgBu66CPEXQEAxbj26vZWtfTu
+Log5nAihVl8CNnoUOevCIsjzoKROUwQ=
+=WSwT
+-----END PGP SIGNATURE-----
+
+--Mjp3bqXLFMOF7kHG--
